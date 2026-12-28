@@ -12,8 +12,9 @@
     {
       "binding": "DB",
       "database_name": "hausmate",
-      // Replace with the id printed by `npx wrangler d1 create hausmate`.
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      // The live database, kept in the EU. For your own copy of HausMate, use the
+      // id printed by `npx wrangler d1 create hausmate`.
+      "database_id": "df54e76f-97a2-4fce-b180-6cc155f0eef0",
       "migrations_dir": "migrations"
     }
   ],
