@@ -60,3 +60,9 @@ export function partyStatus(
   if (yes * 2 > voters.length || !voters.length) return 'approved'
   return no * 2 >= voters.length ? 'rejected' : 'pending'
 }
+
+/** Whoever has the fewest turns right now, so new chores spread out over the house. */
+export function lightest(rotation: string[], turns: (string | null)[]) {
+  const load = (id: string) => turns.filter((turn) => turn === id).length
+  return rotation.reduce((best, id) => (load(id) < load(best) ? id : best))
+}

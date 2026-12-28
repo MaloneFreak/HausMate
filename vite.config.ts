@@ -1,7 +1,6 @@
-import { cloudflare } from '@cloudflare/vite-plugin'
-import preact from '@preact/preset-vite'
 import { defineConfig } from 'vite'
 
 export default defineConfig({
-  plugins: [preact(), cloudflare()],
+  // `npm run dev` runs the API next to Vite. The app only ever talks to its own address.
+  server: { proxy: { '/api': 'http://localhost:8787' } },
 })

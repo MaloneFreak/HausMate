@@ -1,6 +1,6 @@
 import { Hono } from 'hono'
 import { nextDue, today } from '../../shared/dates'
-import { nextAssignee } from '../../shared/rules'
+import { lightest, nextAssignee } from '../../shared/rules'
 import type { ChoreKind, Unit } from '../../shared/types'
 import { BINS, PLACES } from '../../shared/types'
 import {
@@ -46,6 +46,14 @@ async function rotationOf(c: Ctx, choreId: string) {
   return results.map((row) => row.member_id)
 }
 
+async function currentTurns(c: Ctx, kind: ChoreKind) {
+  const { results } = await c.env.DB
+    .prepare('SELECT assignee_id FROM chores WHERE house_id = ? AND kind = ? AND archived_at IS NULL')
+    .bind(c.get('house').id, kind)
+    .all<{ assignee_id: string | null }>()
+  return results.map((row) => row.assignee_id)
+}
+
 /** The form behind "new" and "edit" is the same, so it is read in one place. */
 async function readChore(c: Ctx, body: Body, kind: ChoreKind) {
   if (!Array.isArray(body.places) || !body.places.length || body.places.length > 8) throw new ApiError('invalid')
@@ -53,7 +61,7 @@ async function readChore(c: Ctx, body: Body, kind: ChoreKind) {
   const scheduled = body.every_n !== null
   const everyone = body.everyone === true
   const rotation = everyone ? await activeMembers(c) : await pickMembers(c, body.rotation)
-  const assignee = body.assignee_id ?? rotation[0]
+  const assignee = body.assignee_id ?? lightest(rotation, await currentTurns(c, kind))
   if (!rotation.includes(assignee as string)) throw new ApiError('invalid')
   return {
     places: JSON.stringify([...new Set(body.places.map((place) => label(place, presets)))]),

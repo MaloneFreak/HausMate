@@ -119,6 +119,32 @@ describe('cleaning and trash', () => {
     const byKind = Object.fromEntries(state.chores.map((c) => [c.kind, c.rotation]))
     expect(byKind).toEqual({ clean: [ids.a, ids.b, ids.c, state.me], trash: [ids.b, ids.a] })
   })
+  it('gives each new roommate a different task, and keeps them apart', async () => {
+    const { phone } = openHouse()
+    const [ana, ben, clara] = [phone(), phone(), phone()]
+    await ana.ok('POST', '/houses', { house_name: 'WG', name: 'Ana', lang: 'en', currency: 'EUR', time_zone: 'Europe/Berlin' })
+    for (const place of ['@kitchen', '@bathroom', '@hallway']) await ana.ok('POST', '/chores', { ...kitchen, places: [place] })
+    for (const bin of ['@bin_rest', '@bin_bio', '@bin_glass', '@bin_packaging']) await ana.ok('POST', '/chores', { ...paperBin, places: [bin] })
+    const { house } = await ana.ok('POST', '/chores', paperBin)
+    await ben.ok('POST', '/join', { code: house.invite_code, name: 'Ben', lang: 'en' })
+    let state = await clara.ok('POST', '/join', { code: house.invite_code, name: 'Clara', lang: 'en' })
+    const [a, b, c] = state.members.map((m) => m.id)
+    const cleaning = () => state.chores.filter((chore) => chore.kind === 'clean')
+    expect(cleaning().map((chore) => chore.assignee_id).sort()).toEqual([a, b, c].sort())
+    const bins = state.chores.filter((chore) => chore.kind === 'trash').map((chore) => chore.assignee_id)
+    expect([a, b, c].map((id) => bins.filter((other) => other === id).length).sort()).toEqual([1, 2, 2])
+    for (const chore of cleaning()) {
+      const person = { [a]: ana, [b]: ben, [c]: clara }[chore.assignee_id!]
+      state = await person.ok('POST', `/chores/${chore.id}/done`, { turn: chore.turn })
+    }
+    expect(new Set(cleaning().map((chore) => chore.assignee_id)).size).toBe(3)
+  })
+  it('gives a new task to whoever has the fewest', async () => {
+    const { ana, ids } = await anaBenClara()
+    let state = await ana.ok('POST', '/chores', kitchen)
+    state = await ana.ok('POST', '/chores', { ...kitchen, places: ['@bathroom'] })
+    expect(state.chores.map((chore) => chore.assignee_id)).toEqual([ids.a, ids.b])
+  })
   it('asks for a photo only where the house wants one', async () => {
     const { ana, ben } = await anaBenClara()
     await ana.ok('PATCH', '/house', { photo_mode: 'required' })

@@ -1,11 +1,13 @@
 import { Hono } from 'hono'
-import type { House } from '../../shared/types'
+import type { ChoreKind, House } from '../../shared/types'
 import { CURRENCIES } from '../../shared/types'
 import {
   ApiError, cleanCode, commit, lang, newId, now, oneOf, randomCode, readBody, sha256, text, timeZone,
   type App, type Body, type Ctx, type TokenStore,
 } from '../http'
 import { loadState } from '../state'
+
+type OpenTurn = { id: string; kind: ChoreKind; assignee_id: string | null }
 
 const MAX_MEMBERS = 30
 const COLORS = 8
@@ -25,6 +27,21 @@ async function newMember(c: Ctx, houseId: string, body: Body, color: number, isA
     .prepare('INSERT INTO members (id, house_id, name, color, lang, is_admin, joined_at) VALUES (?, ?, ?, ?, ?, ?, ?)')
     .bind(id, houseId, text(body.name, 30), color, lang(body.lang), isAdmin ? 1 : 0, now())
   return { id, row }
+}
+
+/**
+ * Whoever sets up the house starts out with every turn. As people move in, each
+ * takes over tasks that were never done yet from whoever has the most, until
+ * the turns are even: kitchen, bathroom and hallway go to three people, not one.
+ */
+function takeOver(open: OpenTurn[], kind: ChoreKind) {
+  const held = [...Map.groupBy(open.filter((chore) => chore.kind === kind), (chore) => chore.assignee_id).values()]
+  const taken: string[] = []
+  while (true) {
+    const most = held.reduce((best, chores) => (chores.length > best.length ? chores : best), [])
+    if (most.length - taken.length < 2) return taken
+    taken.push(most.splice(1, 1)[0].id)
+  }
 }
 
 /** The routes that work without being signed in. */
@@ -86,6 +103,12 @@ export function doorRoutes(tokens: TokenStore) {
     const used = results.map((m) => m.color)
     const free = Array.from({ length: COLORS }, (_, i) => i).find((i) => !used.includes(i))
 
+    const open = await DB
+      .prepare(`SELECT id, kind, assignee_id FROM chores
+                WHERE house_id = ? AND everyone = 1 AND turn = 1 AND archived_at IS NULL ORDER BY created_at, id`)
+      .bind(house.id)
+      .all<OpenTurn>()
+
     const { id, row } = await newMember(c, house.id, body, free ?? used.length % COLORS, !results.length)
     c.set('house', house)
     c.set('me', { id, is_admin: !results.length })
@@ -97,6 +120,8 @@ export function doorRoutes(tokens: TokenStore) {
                   FROM chores WHERE house_id = ? AND everyone = 1 AND archived_at IS NULL`).bind(id, house.id),
       DB.prepare(`UPDATE chores SET assignee_id = ?
                   WHERE house_id = ? AND everyone = 1 AND archived_at IS NULL AND assignee_id IS NULL`).bind(id, house.id),
+      ...[...takeOver(open.results, 'clean'), ...takeOver(open.results, 'trash')].map((choreId) =>
+        DB.prepare('UPDATE chores SET assignee_id = ? WHERE id = ?').bind(id, choreId)),
     ], { type: 'joined', data: {} })
   })
 
