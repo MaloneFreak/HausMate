@@ -43,7 +43,7 @@ export function App() {
 
   if (state.value === undefined) {
     return offline.value
-      ? <div class="waiting"><p>{t('error.offline')}</p><Button onClick={refresh}>↻</Button></div>
+      ? <div class="waiting"><p>{t('error.waiting')}</p><Button onClick={refresh}>↻</Button></div>
       : <div class="waiting" />
   }
   const Screen = screens[screen.value]

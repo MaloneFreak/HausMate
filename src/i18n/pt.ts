@@ -239,6 +239,7 @@ const pt: Messages = {
   'error.too_many_tries': 'Muitas tentativas. Espere um minuto.',
   'error.server': 'Algo deu errado. Tente de novo.',
   'error.offline': 'Sem conexão. Nada foi salvo.',
+  'error.waiting': 'Sem conexão no momento.',
   'error.price': 'Digite um valor, por exemplo {example}.',
 
   '@kitchen': 'Cozinha',

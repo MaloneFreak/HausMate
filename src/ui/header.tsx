@@ -10,7 +10,7 @@ export const Header = ({ title, children }: { title: ComponentChildren; children
       <span>{house.value.house.name}</span>
       <Magnet who={me.value} />
     </button>
-    {offline.value && <p class="offline" role="status">{t('error.offline')}</p>}
+    {offline.value && <p class="offline" role="status">{t('error.waiting')}</p>}
     <div class="headline">
       <h1>{title}</h1>
       {children}

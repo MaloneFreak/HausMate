@@ -239,6 +239,7 @@ const de: Messages = {
   'error.too_many_tries': 'Zu viele Versuche. Warte eine Minute.',
   'error.server': 'Etwas ist schiefgelaufen. Bitte versuche es nochmal.',
   'error.offline': 'Keine Verbindung. Es wurde nichts gespeichert.',
+  'error.waiting': 'Gerade keine Verbindung.',
   'error.price': 'Gib einen Preis ein, zum Beispiel {example}.',
 
   '@kitchen': 'Küche',

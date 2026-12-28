@@ -239,6 +239,7 @@ const es: Messages = {
   'error.too_many_tries': 'Demasiados intentos. Espera un minuto.',
   'error.server': 'Algo salió mal. Inténtalo de nuevo.',
   'error.offline': 'Sin conexión. No se guardó nada.',
+  'error.waiting': 'Sin conexión por ahora.',
   'error.price': 'Escribe un precio, por ejemplo {example}.',
 
   '@kitchen': 'Cocina',

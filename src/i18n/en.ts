@@ -240,6 +240,7 @@ const en = {
   'error.too_many_tries': 'Too many tries. Wait a minute.',
   'error.server': 'Something went wrong. Please try again.',
   'error.offline': 'No connection. Nothing was saved.',
+  'error.waiting': 'No connection right now.',
   'error.price': 'Type a price, for example {example}.',
 
   '@kitchen': 'Kitchen',
