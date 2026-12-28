@@ -7,6 +7,3 @@
 .demobar [aria-pressed='true'] { background: #ffd43b; color: #1d1b16; }
 .demobar small { font-weight: 500; opacity: 0.75; }
 .demobar :focus-visible { outline-color: #ffd43b; }
-/* The artifact viewer can force a theme. */
-:root[data-theme='light'] { color-scheme: light; }
-:root[data-theme='dark'] { color-scheme: dark; }

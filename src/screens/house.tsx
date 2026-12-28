@@ -5,6 +5,7 @@ import { call, transport } from '../api'
 import { LANG_NAMES, lang, t } from '../i18n'
 import { canInstall, install, installed, isApple } from '../install'
 import { act, chooseLang, explain, house, me, residents } from '../state'
+import { chooseTheme, type Theme, theme, THEMES } from '../theme'
 import { Button, Choice, CopyButton, Field, Magnet, Section } from '../ui/bits'
 import { Header } from '../ui/header'
 import { openSheet } from '../ui/sheet'
@@ -81,6 +82,10 @@ function Me() {
   return (
     <Section title={t('house.me')}>
       <LanguageChoice />
+      <Choice<Theme>
+        legend={t('house.theme')} chosen={[theme.value]} onChange={([next]) => chooseTheme(next)}
+        options={THEMES.map((value) => ({ value, label: t(`house.theme_${value}`) }))}
+      />
       <div class="split">
         <Field label={t('door.your_name')} value={name} onInput={setName} maxLength={30} />
         {name.trim() && name.trim() !== me.value.name && (

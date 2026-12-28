@@ -14,6 +14,7 @@ Im Browser öffnen oder auf den Startbildschirm legen. Mitbewohner kommen über 
 - **Müll.** Ein Tipp auf „Hab ich rausgebracht“. Jede Tonne zeigt, wer dran ist und wer zuletzt dran war.
 - **Gemeinsame Produkte und Kosten.** Markieren, was ausgeht. Wer einkauft, gibt den Preis ein, und er wird auf die gewählten Leute aufgeteilt. Die App schlägt vor, wer wem wie viel zahlt.
 - **Partys.** Mit Datum, Uhrzeit und Zahl der Gäste ankündigen. Alle stimmen zu oder lehnen ab und können etwas dazu schreiben.
+- **Hell und dunkel.** Die App richtet sich nach dem Gerät, oder jede Person wählt selbst.
 - **Vier Sprachen.** Deutsch, Englisch, Portugiesisch und Spanisch gleichzeitig in einer WG. Wählt Ana „Papel higiênico“ aus der Liste, liest Ben „Klopapier“.
 
 ### WG-Regeln

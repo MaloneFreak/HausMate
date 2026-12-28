@@ -28,6 +28,9 @@
   --side: max(20px, env(safe-area-inset-left), env(safe-area-inset-right));
   --tabs: 64px;
 }
+/* Someone's own choice wins over the system. */
+:root[data-theme='light'] { color-scheme: light; }
+:root[data-theme='dark'] { color-scheme: dark; }
 
 *, ::before, ::after { box-sizing: border-box; min-width: 0; }
 

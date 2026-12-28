@@ -14,6 +14,7 @@ Una app web ligera para quienes comparten casa: quién limpia qué, quién saca 
 - **Basura.** Un toque en "La saqué yo". Cada cubo muestra a quién le toca y quién lo sacó la última vez.
 - **Productos y gastos compartidos.** Marca lo que se está acabando. Quien lo compra escribe el precio, y se divide entre las personas elegidas. La app sugiere quién paga a quién para ajustar cuentas.
 - **Fiestas.** Avisa con fecha, hora y número de invitados. Cada persona dice sí o no y puede comentar.
+- **Claro y oscuro.** La app sigue al dispositivo, o cada persona elige lo que prefiere.
 - **Cuatro idiomas.** Español, inglés, portugués y alemán a la vez en la misma casa. Si Ana elige "Papel higiênico" en la lista, Ben ve "Klopapier".
 
 ### Reglas de la casa

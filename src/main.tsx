@@ -5,7 +5,9 @@ import { preferredLang, switchLang } from './i18n'
 import { watchInstall } from './install'
 import { followUrl } from './state'
 import './style.css'
+import { startTheme } from './theme'
 
+startTheme()
 watchInstall()
 followUrl()
 // Wait for the right language, so nobody sees English flash by first.

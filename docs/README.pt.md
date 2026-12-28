@@ -14,6 +14,7 @@ Abra no navegador ou coloque na tela inicial. Os moradores entram por um link e 
 - **Lixo.** Um toque em "Levei o lixo". Cada lixeira mostra de quem é a vez e quem levou por último.
 - **Produtos e gastos divididos.** Marque o que está acabando. Quem compra digita o valor, e ele é dividido entre as pessoas escolhidas. O app sugere quem paga a quem para acertar as contas.
 - **Festas.** Avise com data, horário e número de convidados. Cada morador aprova ou reprova e pode comentar.
+- **Claro e escuro.** O app segue o aparelho, ou cada pessoa escolhe o que prefere.
 - **Quatro idiomas.** Português, inglês, alemão e espanhol ao mesmo tempo na mesma casa. Se a Ana escolhe "Papel higiênico" na lista, o Ben vê "Klopapier".
 
 ### Regras da casa
