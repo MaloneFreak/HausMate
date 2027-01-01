@@ -10,6 +10,7 @@ Im Browser öffnen oder auf den Startbildschirm legen. Mitbewohner kommen über 
 
 ## Was sie kann
 
+- **Zuerst das, was ansteht.** Die App öffnet mit deiner eigenen Liste: was du bis wann putzt, welche Party auf deine Antwort wartet, welche Tonnen deine sind und wem du Geld schuldest. Das meiste ist dort mit einem Tipp erledigt. Was bei den anderen offen ist, steht darunter.
 - **Putzplan.** Orte, Häufigkeit und Reihenfolge festlegen. Ist jemand fertig, geht die Reihe weiter. Ein Foto ist möglich, und die anderen können die Aufgabe bestätigen oder wieder öffnen.
 - **Müll.** Ein Tipp auf „Hab ich rausgebracht“. Jede Tonne zeigt, wer dran ist und wer zuletzt dran war.
 - **Gemeinsame Produkte und Kosten.** Markieren, was ausgeht. Wer einkauft, gibt den Preis ein, und er wird auf die gewählten Leute aufgeteilt. Die App schlägt vor, wer wem wie viel zahlt.

@@ -22,13 +22,16 @@ export const timeAgo = (moment: string) => ago(moment, house.value.today, house.
 /** The newest time it was really done, leaving out anything that was reopened. */
 export const lastDone = (chore: Chore) => chore.history.find((done) => !done.reopened_by)
 
-export function DoneButtons({ chore }: { chore: Chore }) {
+/** `brief`: one small button, for lists of things that can wait. Everything else is a tap on the chore away. */
+export function DoneButtons({ chore, brief }: { chore: Chore; brief?: boolean }) {
   const [busy, setBusy] = useState(false)
   const mode = chore.kind === 'clean' ? house.value.house.photo_mode : 'off'
   const mine = !chore.assignee_id || chore.assignee_id === me.value.id
-  const label = !mine
-    ? t('chore.cover', { name: person(chore.assignee_id).name })
-    : t(chore.kind === 'trash' ? 'chore.took_out' : mode === 'required' ? 'chore.done_photo' : 'chore.done')
+  const label = brief
+    ? t('chore.done')
+    : !mine
+      ? t('chore.cover', { name: person(chore.assignee_id).name })
+      : t(chore.kind === 'trash' ? 'chore.took_out' : mode === 'required' ? 'chore.done_photo' : 'chore.done')
 
   const withPhoto = async (input: HTMLInputElement) => {
     const file = input.files?.[0]
@@ -50,13 +53,13 @@ export function DoneButtons({ chore }: { chore: Chore }) {
     </label>
   )
 
-  const look = mine ? 'main' : 'soft'
+  const look = mine && !brief ? 'main' : 'soft'
   return (
     <div class="row">
       {mode === 'required'
         ? camera(look, <><Icon name="camera" />{label}</>)
         : <Button look={look} onClick={() => finish(chore.id)}>{label}</Button>}
-      {mode === 'optional' && camera('soft', <Icon name="camera" />, t('chore.done_photo'))}
+      {mode === 'optional' && !brief && camera('soft', <Icon name="camera" />, t('chore.done_photo'))}
     </div>
   )
 }

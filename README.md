@@ -10,6 +10,7 @@ Open it in a browser or put it on your home screen. Roommates join through a lin
 
 ## What it does
 
+- **What to do, first.** The app opens with your own list: what to clean and by when, which party needs your answer, which bins are yours and whom to pay. Most of it is done with one tap right there. What waits for the others comes below.
 - **Cleaning plan.** Pick the places, how often, and who takes turns. When someone is done, the turn moves on. They can add a photo, and roommates can confirm the work or reopen it.
 - **Trash.** One tap for "I took it out". Every bin shows who is next and who did it last.
 - **Shared products and costs.** Mark what is running out. Whoever buys it types the price, and it is split between the people you choose. The app suggests who should pay whom to settle up.
