@@ -28,7 +28,7 @@ export async function moveIn({ db, transport, usePhone }: Awaited<ReturnType<typ
   const everyone = state.members.map((m) => m.id)
 
   const weekly = { kind: 'clean', notes: '', everyone: true, every_n: 1, every_unit: 'week' }
-  await as('Ana', 'POST', '/chores', { ...weekly, places: ['@kitchen'], due_date: now, assignee_id: id.Ana })
+  await as('Ana', 'POST', '/chores', { ...weekly, places: ['@kitchen'], notes: 'Fogão, pia, chão e geladeira', due_date: now, assignee_id: id.Ana })
   await as('Ana', 'POST', '/chores', { ...weekly, places: ['@bathroom', '@toilet'], due_date: addDays(now, -1), assignee_id: id.Ben })
   await as('Ana', 'POST', '/chores', { ...weekly, places: ['@hallway'], due_date: addDays(now, 3), assignee_id: id.Clara })
   await as('Ana', 'POST', '/chores', { ...weekly, places: ['@living_room'], due_date: now, assignee_id: id.Emma })

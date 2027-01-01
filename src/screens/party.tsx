@@ -3,15 +3,13 @@ import { addDays } from '../../shared/dates'
 import type { Party } from '../../shared/types'
 import { clock, day, t } from '../i18n'
 import { act, house, me, person, residents } from '../state'
+import { needsVote } from '../todo'
 import { Button, Field, Form, Magnet } from '../ui/bits'
 import { Header } from '../ui/header'
 import { Icon } from '../ui/icons'
 import { closeSheet, openSheet } from '../ui/sheet'
 
-export const needsMyVote = (party: Party) =>
-  party.host_id !== me.value.id
-  && party.status !== 'cancelled'
-  && !party.votes.some((vote) => vote.member_id === me.value.id)
+export const needsMyVote = (party: Party) => needsVote(house.value, party)
 
 function PartyForm({ old }: { old?: Party }) {
   const [title, setTitle] = useState(old?.title ?? '')
