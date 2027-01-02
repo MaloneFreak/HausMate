@@ -16,7 +16,7 @@ Open it in a browser or put it on your home screen. Roommates join through a lin
 - **Shared products and costs.** Mark what is running out. Whoever buys it types the price, and it is split between the people you choose. The app suggests who should pay whom to settle up.
 - **Parties.** Announce a party with date, time and number of guests. Roommates say yes or no and can add a comment.
 - **Light and dark.** The app follows the device, or everyone picks what they like.
-- **Four languages.** English, Portuguese, German and Spanish, side by side in one house. If Ana adds "Papel higiênico" from the list, Ben sees "Klopapier".
+- **Six languages.** English, Portuguese, German, Spanish, Kannada and Bengali, side by side in one house. If Ana adds "Papel higiênico" from the list, Ben sees "Klopapier".
 
 ### House rules worth knowing
 

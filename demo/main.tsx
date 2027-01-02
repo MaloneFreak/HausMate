@@ -17,6 +17,8 @@ const HINT: Record<Lang, string> = {
   pt: 'Demonstração: usar como',
   de: 'Demo: Nutze die App als',
   es: 'Demo: usar como',
+  kn: 'ಡೆಮೊ: ಇವರಾಗಿ ಬಳಸಿ',
+  bn: 'ডেমো: যার হয়ে ব্যবহার করবেন',
 }
 const who = signal(ROOMMATES[0].name)
 
