@@ -54,6 +54,11 @@ button, input, select, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; }
 :focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
 
+/* Bengali and Kannada come from the device's own fonts. Their letters reach further up and
+   down, and Bengali letters hang from one line that tighter spacing would break. */
+:root:is(:lang(bn), :lang(kn)) :is(h1, h2, h3, button, .button, .big, .big small, .date, .date strong) { line-height: 1.35; }
+:root:is(:lang(bn), :lang(kn)) h1 { font-size: 1.875rem; letter-spacing: 0; }
+
 .muted, .note { color: var(--muted); }
 .note { font-size: 0.875rem; }
 .late { color: var(--alarm); font-weight: 600; }

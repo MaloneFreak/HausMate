@@ -6,14 +6,20 @@ import { stored } from '../storage'
 import en, { type MessageKey, type Messages } from './en'
 
 /** Every language in its own words, so people find theirs. */
-export const LANG_NAMES: Record<Lang, string> = { en: 'English', pt: 'Português', de: 'Deutsch', es: 'Español' }
-const LOCALES: Record<Lang, string> = { en: 'en-GB', pt: 'pt-BR', de: 'de-DE', es: 'es-ES' }
+export const LANG_NAMES: Record<Lang, string> = {
+  en: 'English', pt: 'Português', de: 'Deutsch', es: 'Español', kn: 'ಕನ್ನಡ', bn: 'বাংলা',
+}
+const LOCALES: Record<Lang, string> = {
+  en: 'en-GB', pt: 'pt-BR', de: 'de-DE', es: 'es-ES', kn: 'kn-IN', bn: 'bn-BD',
+}
 
 // Only the language in use is downloaded. English ships with the app as the fallback.
 const loaders: Record<Exclude<Lang, 'en'>, () => Promise<{ default: Messages }>> = {
   pt: () => import('./pt'),
   de: () => import('./de'),
   es: () => import('./es'),
+  kn: () => import('./kn'),
+  bn: () => import('./bn'),
 }
 const loaded: Partial<Record<Lang, Messages>> = { en }
 
@@ -43,8 +49,12 @@ export function t(key: MessageKey, vars: Vars = {}): string {
   const text = typeof message === 'string'
     ? message
     : new Intl.PluralRules(locale()).select(Number(vars.n)) === 'one' ? message.one : message.other
-  return text.replace(/\{(\w+)\}/g, (_, name) => String(vars[name] ?? ''))
+  return text.replace(/\{(\w+)\}/g, (_, name) => written(vars[name] ?? ''))
 }
+
+/** Bengali has its own digits. Dates and prices use them, so counts have to as well. */
+const written = (value: string | number) =>
+  typeof value === 'number' ? new Intl.NumberFormat(locale(), { useGrouping: false }).format(value) : value
 
 /** A preset in the reader's language, or the words someone typed. */
 export const named = (label: Label) => (label in en ? t(label as MessageKey) : label)

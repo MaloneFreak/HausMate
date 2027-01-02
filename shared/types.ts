@@ -6,7 +6,7 @@
  */
 export type Label = string
 
-export const LANGS = ['en', 'pt', 'de', 'es'] as const
+export const LANGS = ['en', 'pt', 'de', 'es', 'kn', 'bn'] as const
 export type Lang = (typeof LANGS)[number]
 
 export const CURRENCIES = ['EUR', 'CHF', 'USD', 'GBP', 'BRL', 'PLN', 'SEK', 'DKK', 'NOK', 'CZK'] as const
